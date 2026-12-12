@@ -123,7 +123,7 @@ donnees |>
 
 ## Outil utilisé
 
-R (via l'environnement Positron), avec les packages `tidyverse` : `readr` pour lire les fichiers, `dplyr` pour fusionner et résumer les données, et `ggplot2` pour le graphique. J'ai choisi R plutôt qu'Excel parce que chaque étape (lecture du fichier brut, fusion, calculs, graphique) est inscrite dans le code : n'importe qui peut relancer l'analyse et obtenir exactement les mêmes résultats. R Markdown permet en plus de réunir le texte, le code et les résultats dans un seul document.
+R (via l'environnement Positron), avec les packages `tidyverse` : `readr` pour lire les fichiers, `dplyr` pour fusionner et résumer les données, et `ggplot2` pour le graphique. J'ai choisi R parce que chaque étape (lecture du fichier brut, fusion, calculs, graphique) est inscrite dans le code : n'importe qui peut relancer l'analyse et obtenir exactement les mêmes résultats. R Markdown permet en plus de réunir le texte, le code et les résultats dans un seul document.
 
 ## Statistiques descriptives
 
@@ -175,15 +175,15 @@ summary(anova_res)
 
 ## Interprétation
 
-Les résultats appuient l'hypothèse. La proportion moyenne de femmes élues passe de 24,3 % dans les pays à scrutin majoritaire à 32,3 % dans les systèmes mixtes et à 39,6 % dans les systèmes proportionnels.
+Les résultats appuient l'hypothèse élaboré au début du travail. La proportion moyenne de femmes élues passe de 24,3 % dans les pays à scrutin majoritaire à 32,3 % dans les systèmes mixtes et à 39,6 % dans les systèmes proportionnels.
 
-Certaines exceptions nuancent toutefois ce constat et rejoignent la littérature. Le Mexique (système mixte) atteint 50,4 % grâce à sa loi sur la parité, ce qui illustre l'effet des quotas souligné par Kenworthy et Malami (1999). Le Brésil, malgré un système proportionnel, n'atteint que 21,3 % : il utilise une proportionnelle à liste ouverte, la modalité où, selon Nowacki (2026), l'avantage des femmes peut s'effacer au profit du vote préférentiel. À l'inverse, le Royaume-Uni dépasse 41 % malgré un scrutin majoritaire, ce qui rappelle le rôle des pratiques de sélection des partis (Golder et al., 2017). Le mode de scrutin semble donc favoriser la représentation des femmes sans en être le seul déterminant.
+Certaines exceptions nuancent toutefois ce constat et rejoignent la littérature. Le Mexique (système mixte) atteint 50,4 % grâce à sa loi sur la parité, ce qui illustre l'effet des quotas souligné par Kenworthy et Malami (1999). Le Brésil, malgré un système proportionnel, n'atteint que 21,3 % : il utilise une proportionnelle à liste ouverte. Cette exception va dans le sens de la thèse de Nowacki (2026), selon laquelle l'avantage des femmes peut s'effacer au profit du vote préférentiel. À l'inverse, le Royaume-Uni dépasse 41 % malgré un scrutin majoritaire, ce qui rappelle le rôle que jouent les pratiques de sélection des partis (Golder et al., 2017). Ainsi, le mode de scrutin semble favoriser la représentation des femmes sans en être le seul déterminant.
+
+Par ailleurs, il aurait été intéressant d'élargir la recherche à d'autres paliers de gouvernement. Cet échantillon ne porte que sur les parlements nationaux ; il serait pertinent d'examiner l'influence des modes de scrutin sur la représentation des femmes au niveau municipal.
 
 **Limites.** L'échantillon de 37 pays n'est pas aléatoire, et il mélange des pays développés et en développement, alors que Matland (1998) montre que l'effet de la RP varie selon le niveau de développement. L'analyse ne contrôle aucune autre variable (quotas, culture, type de liste), et la classification des modes de scrutin en trois catégories est une simplification (par exemple, le système allemand est classé comme mixte). Enfin, une association ne prouve pas un lien de cause à effet.
 
 # Discussion : le choix des outils
-
-<!-- Pour chaque outil, relier à 2-3 critères du livre d'outils + tes valeurs. -->
 
 | Outil | Accessibilité | Communauté et popularité | Compatibilité | Transparence et réplicabilité | Adaptabilité |
 |---|---|---|---|---|---|
@@ -194,9 +194,8 @@ Certaines exceptions nuancent toutefois ce constat et rejoignent la littérature
 | Parline (UIP) | Libre accès, licence Creative Commons | Référence internationale (ONU, chercheurs) | Export CSV, API | Élevée : URL d'export et date d'accès dans le fichier | Données mensuelles, plus de 180 pays |
 | R / Positron | Gratuit, libre | Grande communauté, très utilisé en science politique | Lit le CSV de l'UIP, produit du HTML avec R Markdown | Élevée : tout est dans le code | Très grande (packages, graphiques sur mesure) |
 
-<!-- ⚠️ SÉVERINE : reformule ces paragraphes avec tes mots et tes propres raisons. -->
 
-Mes choix d'outils ont d'abord été guidés par la **gratuité et l'accessibilité** : tous les outils utilisés sont gratuits, ce qui permet à n'importe quelle étudiante de reproduire ce projet sans ressources particulières. Ils ont aussi été guidés par la **transparence et la réplicabilité**, des valeurs liées à la science ouverte. C'est pourquoi j'ai privilégié des données en libre accès (Parline) que j'ai conservées sans les modifier, et une analyse dans R plutôt que dans Excel : le code documente chaque étape et permet à quiconque de retrouver exactement mes résultats.
+Mes choix d'outils ont d'abord été guidés par la **gratuité et l'accessibilité** : tous les outils utilisés sont gratuits, ce qui permet à n'importe quelle étudiant.e de reproduire ce projet sans ressources particulières. Ils ont aussi été guidés par la **transparence et la réplicabilité**, des valeurs qui sont liées à la science ouverte. C'est pourquoi j'ai privilégié des données en libre accès (Parline) que j'ai conservées sans les modifier, et une analyse dans R plutôt que dans Excel. Le code permet de documenter chaque étape et permet à quiconque de retrouver exactement mes résultats.
 
 Les outils d'intelligence artificielle (NotebookLM et Claude) m'ont fait gagner beaucoup de temps pour lire, comparer et réviser, mais ce sont aussi les outils les moins transparents de ma démarche : leurs réponses varient et peuvent contenir des erreurs. Je les ai donc utilisés comme soutien, jamais comme source, en vérifiant chaque information dans les textes originaux. De la même façon, l'algorithme opaque de Google Scholar m'a amenée à noter précisément mes mots-clés pour que ma recherche puisse être refaite.
 
@@ -204,20 +203,18 @@ Avec plus de temps, j'aurais utilisé un gestionnaire de références comme Zote
 
 # Références
 
-<!-- ⚠️ Vérifie chaque référence (années, pages) et complète les deux marquées [À COMPLÉTER]. -->
+Christensen, S., & Bardall, G. (2016). Gender quotas in single-member district electoral systems. Politics, Groups, and Identities, 4(2), 246–267. https://doi.org/10.1080/21565503.2015.1080615
 
-Christensen, S. et Bardall, G. (2016). [À COMPLÉTER : titre, éditeur].
+Golder, S. N., Stephenson, L. B., Van der Straeten, K., Blais, A., Bol, D., Harfst, P., & Laslier, J.-F. (2017). Votes for Women: Electoral Systems and Support for Female Candidates. Politics & Gender, 13(1), 107–131. doi:10.1017/S1743923X16000684
 
-Golder, S. N., Stephenson, L. B., Van der Straeten, K., Blais, A., Bol, D., Harfst, P. et Laslier, J.-F. (2017). Votes for women: Electoral systems and support for female candidates. *Politics & Gender*, *13*(1), 107-131.
+Kenworthy, L. et Malami, M. (1999). Gender inequality in political representation: A worldwide comparative analysis. *Social Forces*, *78*(1), 235-268. https://doi.org/10.1093/sf/78.1.235
 
-Kenworthy, L. et Malami, M. (1999). Gender inequality in political representation: A worldwide comparative analysis. *Social Forces*, *78*(1), 235-268.
+Matland, R. E. (1998). Women's representation in national legislatures: Developed and developing countries. *Legislative Studies Quarterly*, *23*(1), 109-125. https://doi.org/10.2307/440217 
 
-Matland, R. E. (1998). Women's representation in national legislatures: Developed and developing countries. *Legislative Studies Quarterly*, *23*(1), 109-125.
+Nowacki, T. (2026). The Gender Gap in Political Careers Under Proportional Representation. *Chicago Journals*, *88*(3),https://doi.org/10.1086/735871
 
-Nowacki, T. (2026). [À COMPLÉTER : titre, revue].
+Rule, W. (1987). Electoral systems, contextual factors and women's opportunity for election to parliament in twenty-three democracies. *Western Political Quarterly*, *40*(3), 477-498. https://doi.org/10.1177/106591298704000307
 
-Rule, W. (1987). Electoral systems, contextual factors and women's opportunity for election to parliament in twenty-three democracies. *Western Political Quarterly*, *40*(3), 477-498.
-
-Salmond, R. (2006). Proportional representation and female parliamentarians. *Legislative Studies Quarterly*, *31*(2), 175-204.
+Salmond, R. (2006). Proportional representation and female parliamentarians. *Legislative Studies Quarterly*, *31*(2), 175-204. https://doi.org/10.3162/036298006X201779
 
 Union interparlementaire. (2026). *Classement mensuel des femmes dans les parlements nationaux* (novembre 2026) [Jeu de données]. Parline. https://data.ipu.org/women-ranking
