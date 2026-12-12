@@ -1,0 +1,223 @@
+---
+title: "Femmes élues et mode de scrutin"
+subtitle: "Projet de session — POL-6078 : Outils numériques en sciences sociales"
+author: "Séverine Cossette"
+date: "11 décembre 2026"
+output:
+  html_document:
+    theme: flatly          # personnalisation (10 %) : essaie aussi cosmo, journal, united
+    highlight: tango
+    toc: true
+    toc_float: true        # table des matières flottante
+    code_folding: hide     # code caché, mais consultable (transparence)
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 5)
+library(tidyverse)
+```
+
+> **Résumé.** Ce projet suit le cycle de recherche hypothético-déductif pour examiner si le mode de scrutin est associé à la proportion de femmes élues dans les parlements nationaux. Chaque étape précise les outils numériques utilisés, et pourquoi.
+
+# Question de recherche et hypothèse
+
+## Question
+
+*Le mode de scrutin influence-t-il la proportion de femmes élues dans les parlements nationaux ?*
+
+## Brève revue de la littérature
+
+### Les scrutins proportionnels
+
+Salmond (2006). L'auteur démontre que la représentation proportionnelle (RP) favorise l'élection des femmes, mais affirme que la littérature scientifique antérieure a surestimé cet effet d'un facteur de deux à trois. Il identifie la magnitude des circonscriptions (le nombre moyen de sièges élus par circonscription) comme le mécanisme institutionnel central de la RP : le passage d'un scrutin uninominal à un système de RP à faible magnitude entraîne une hausse de 1,5 à 7 points de pourcentage de la proportion de parlementaires femmes, tandis qu'un système à forte magnitude (comme aux Pays-Bas) produit un effet plus important. Les listes de parti dans les circonscriptions plurinominales permettent aux dirigeants politiques de composer des candidatures équilibrées entre les genres sans priver un candidat masculin établi de sa place, ce qui réduit la compétition conflictuelle propre aux scrutins uninominaux. Enfin, Salmond établit que la progression de la représentation féminine dans le temps suit une courbe en S (logit) : une stagnation initiale, une croissance accélérée, puis un ralentissement à l'approche de la parité.
+
+Golder et al. (2017). Pour les auteurs, les modes de scrutin proportionnels plus ouverts, comme les listes ouvertes et le panachage, sont associés à un soutien électoral plus élevé pour les candidates que les listes fermées : les électeurs profitent de la liberté de choix offerte par ces règles pour accorder davantage de voix aux femmes. Contrairement au scrutin uninominal, où la compétition porte sur un seul siège, une magnitude plus élevée donne aux partis la flexibilité nécessaire pour présenter des candidatures diversifiées sans évincer leurs figures masculines établies. Enfin, l'analyse montre que les partis ne subissent aucune pénalité électorale lorsqu'ils augmentent la proportion de femmes sur leurs listes. Le déficit de représentation féminine s'expliquerait donc principalement par le rôle de sélectionneurs (gatekeepers) des élites partisanes, qui relèguent souvent les femmes à des positions moins favorables sur les bulletins, et non par un préjugé fondamental des électeurs.
+
+### Les scrutins majoritaires
+
+Rule (1987). L'autrice démontre que les modes de scrutin majoritaires uninominaux sont les plus défavorables à l'élection des femmes, avec une représentation féminine moyenne de seulement 4,1 % (contre 12,5 % dans les systèmes de RP de liste). Dans les circonscriptions à siège unique, le taux de renouvellement des parlementaires est particulièrement faible, ce qui consolide l'avantage des candidats sortants et bloque l'accès aux nouvelles candidates. Ce mode de scrutin oblige aussi les partis à désigner un seul candidat par circonscription. Cette décision à somme nulle incite les élites politiques à privilégier des candidats perçus comme « sûrs » (souvent des hommes insérés dans les réseaux traditionnels) plutôt que de risquer la nomination d'une femme.
+
+Christensen et Bardall (2016). Cet ouvrage plus récent appuie la thèse de Rule : les systèmes majoritaires uninominaux sont historiquement considérés comme désavantageux pour la représentation des femmes et affichent des taux d'élues nettement inférieurs à ceux des scrutins proportionnels. Les auteurs réitèrent que, puisqu'un seul siège est attribué par circonscription, le processus de désignation interne des partis tend à converger vers le candidat perçu comme le plus largement acceptable et « sûr » pour l'électorat, ce qui mène très souvent à la sélection d'hommes. Ils rejoignent également Rule sur l'avantage des sortants.
+
+### Les nuances : quotas, culture politique et niveau de développement
+
+Matland (1998). Matland révèle une divergence majeure entre les démocraties développées de l'OCDE et les pays moins développés. Dans les pays développés, le passage à la RP augmente la part des femmes de 15,6 points de pourcentage. En revanche, dans les pays moins développés, ni le mode de scrutin ni le taux d'activité des femmes n'exercent d'effet positif statistiquement significatif. L'auteur théorise l'existence d'un niveau de développement minimal : en dessous de ce seuil, les barrières sociétales ne permettent qu'une représentation féminine symbolique. Ce n'est qu'une fois ce seuil franchi que les femmes acquièrent les ressources indispensables (éducation, expérience salariée, professions juridiques) pour constituer une masse critique et profiter des occasions offertes par la RP.
+
+Kenworthy et Malami (1999). Les auteurs soulignent l'efficacité des quotas volontaires adoptés par les partis politiques (notamment en Scandinavie, où certains partis imposent au moins 40 % de femmes sur leurs listes) pour accélérer la représentation féminine. Les attitudes sociétales égalitaires favorisent l'élection des femmes, tandis que la prédominance de religions traditionnelles (comme le catholicisme) a un effet inhibiteur. La ratification de la Convention des Nations unies sur l'élimination de toutes les formes de discrimination à l'égard des femmes (CEDEF) et l'ancienneté du droit de vote des femmes sont également des facteurs culturels et politiques favorables. Enfin, contrairement aux hypothèses axées sur le PIB ou sur le travail salarié en général, les auteurs démontrent que c'est spécifiquement la part des femmes dans les professions libérales et les postes de cadres qui stimule leur succès électoral. Ils observent aussi que le système électoral conserve un effet mesurable même dans les pays moins développés.
+
+Nowacki (2026). Ce texte, le plus récent, affine l'effet de la proportionnelle en distinguant ses modalités. Dans la RP à liste fermée, les femmes bénéficient d'un avantage du sortant (incumbency advantage) égal ou supérieur à celui des hommes, car les promotions dépendent des règles d'ancienneté du parti. À l'inverse, dans la RP à liste ouverte, le choix direct des électeurs par le vote préférentiel peut réduire cette prime au sortant pour les femmes. Les préjugés des électeurs varient aussi selon l'orientation idéologique des partis : le désavantage des femmes sortantes dans les scrutins à liste ouverte se concentre chez les électeurs des partis de droite, tandis que ceux des partis de gauche soutiennent également les hommes et les femmes sortants. Enfin, si les quotas (légaux, comme les 40 % en Espagne, ou volontaires) garantissent la présence de femmes sur les bulletins, ils ne suffisent pas à résoudre le phénomène du « tuyau percé » (leaky pipeline) ni à garantir des taux de réélection équitables lorsque le système permet le vote préférentiel.
+
+### Synthèse
+
+En somme, la littérature s'accorde sur le fait que la représentation proportionnelle favorise l'élection des femmes, principalement grâce à la magnitude des circonscriptions et aux listes de parti, alors que le scrutin majoritaire uninominal la freine en raison de la logique du candidat « sûr » et de l'avantage des sortants. Cet effet est toutefois nuancé par le niveau de développement, les quotas, la culture politique et le type de liste (ouverte ou fermée). Les systèmes mixtes, qui combinent les deux logiques, devraient se situer entre les deux. D'où l'hypothèse suivante :
+
+## Hypothèse
+
+**H1 :** Les pays utilisant un mode de scrutin proportionnel ont, en moyenne, une proportion plus élevée de femmes élues que les pays utilisant un mode de scrutin majoritaire ; les systèmes mixtes se situent entre les deux.
+
+## Outils utilisés à cette étape
+
+| Outil | Pourquoi | Comment |
+|---|---|---|
+| **Google Scholar** | Gratuit ; indexe la plupart des revues de science politique ; indique le nombre de citations de chaque article, ce qui aide à repérer les travaux de référence. | Recherches avec les mots-clés suivants : « proportional representation » « women's representation » ; « district magnitude » women legislators ; « closed list » « women's representation » ; « single-member districts » women representation ; incumbency women candidates plurality ; « gender quotas » electoral system women parliament ; « political culture » « women's representation » cross-national. |
+| **ExCitation** | Gratuit et simple d'utilisation. | Classement des « meilleures sources » selon la revue de publication et le nombre de citations de l'article, pour choisir les textes les plus solides parmi les résultats. |
+| **NotebookLM** | Gratuit ; se fie uniquement aux sources téléversées par l'utilisateur, avec des renvois aux passages précis, ce qui limite les inventions. | Téléversement des articles en PDF pour en comprendre plus rapidement les thèses et les comparer entre eux (par exemple, sur le rôle de la magnitude des circonscriptions). |
+| **Claude (Anthropic)** | Gratuit jusqu'à un certain seuil d'utilisation ; un même outil aide à plusieurs étapes ; complète d'autres outils comme Google Scholar. | Suggestion de mots-clés pour Google Scholar et révision de la revue de littérature (orthographe, structure, synthèse). Chaque suggestion a été vérifiée dans les sources originales. |
+
+# Collecte de données
+
+## Outil choisi
+
+<!-- Ex. : base de données Parline de l'Union interparlementaire (UIP), en libre accès. -->
+L'outil choisi pour recueillir les données de cette recherche est Parline, la base de données de l'Union interparlementaire (UIP). Comme son nom l'indique, elle est produite par l'Union interparlementaire, l'organisation mondiale des parlements nationaux, fondée en 1889 et basée à Genève.
+
+Parline offre entre autres le classement mensuel des femmes dans les parlements nationaux de plus de 180 pays. La version utilisée ici est celle de novembre 2026.
+
+Ces données sont fournies directement par les parlements nationaux, mises à jour chaque mois et diffusées en libre accès sous licence Creative Commons, ce qui en fait la référence internationale sur le sujet. 
+
+L'UIP signale aussi ses propres limites : les pays dont les résultats électoraux récents ne sont pas encore officiels apparaissent sans rang. Le fichier a été téléchargé le 11 décembre 2026 à partir de l'adresse d'exportation indiquée dans ses métadonnées, permettant à quiconque de reproduire l'extraction.
+
+## Démarche
+
+1.  Sur le site data.ipu.org, j'ai ouvert le classement mensuel des femmes dans les parlements nationaux (période : novembre 2026), puis je l'ai exporté en format CSV le 11 décembre 2026. Le fichier brut, non modifié, est enregistré sous `data/ipu_femmes.csv`.
+2.  J'ai sélectionné 37 pays représentant les trois grandes familles de modes de scrutin (12 majoritaires, 10 mixtes, 15 proportionnels) et je les ai classés dans `data/modes_scrutin.csv`, en m'appuyant sur la base Electoral System Design de l'International IDEA.
+3.  Dans R, j'ai fusionné les deux fichiers par le nom du pays. Variables retenues : `pays`, `pct_femmes` (% de femmes à la chambre basse ou unique) et `mode_scrutin` (Majoritaire, Mixte ou Proportionnel). Le jeu de données final est enregistré dans `data/donnees.csv`.
+
+```{r donnees}
+# 1. Données brutes de l'UIP (fichier téléchargé, non modifié)
+#    Le fichier commence par des métadonnées : on repère la ligne d'en-tête "Rank"
+#    et on lit les données qui commencent deux lignes plus bas.
+lignes <- read_lines("data/ipu_femmes.csv")
+debut  <- which(str_starts(lignes, '"Rank"')) + 2
+ipu <- read_csv(I(lignes[debut:length(lignes)]),
+                col_names = FALSE, na = c("", "-")) |>
+  select(Country = X2, pct_femmes = X6)   # pays et % de femmes (chambre basse)
+
+# 2. Mode de scrutin de chaque pays (classification vérifiée avec International IDEA)
+modes <- read_csv("data/modes_scrutin.csv")
+
+# 3. Fusion des deux sources par le nom du pays
+donnees <- modes |>
+  left_join(ipu, by = "Country") |>
+  mutate(mode_scrutin = factor(mode_scrutin,
+                               levels = c("Majoritaire", "Mixte", "Proportionnel")))
+
+# Jeu de données final, sauvegardé pour la transparence
+write_csv(donnees, "data/donnees.csv")
+
+glimpse(donnees)
+```
+
+Le jeu de données contient **`r nrow(donnees)` pays** :
+
+```{r tableau-donnees}
+donnees |>
+  arrange(mode_scrutin, desc(pct_femmes)) |>
+  select(pays, mode_scrutin, pct_femmes) |>
+  knitr::kable(col.names = c("Pays", "Mode de scrutin", "% de femmes élues"))
+```
+
+# Analyse et visualisation
+
+## Outil utilisé
+
+R (via l'environnement Positron), avec les packages `tidyverse` : `readr` pour lire les fichiers, `dplyr` pour fusionner et résumer les données, et `ggplot2` pour le graphique. J'ai choisi R plutôt qu'Excel parce que chaque étape (lecture du fichier brut, fusion, calculs, graphique) est inscrite dans le code : n'importe qui peut relancer l'analyse et obtenir exactement les mêmes résultats. R Markdown permet en plus de réunir le texte, le code et les résultats dans un seul document.
+
+## Statistiques descriptives
+
+```{r descriptives}
+resume <- donnees |>
+  group_by(mode_scrutin) |>
+  summarise(
+    n_pays          = n(),
+    moyenne_femmes  = round(mean(pct_femmes, na.rm = TRUE), 1),
+    mediane_femmes  = round(median(pct_femmes, na.rm = TRUE), 1)
+  )
+
+knitr::kable(resume,
+             col.names = c("Mode de scrutin", "Nombre de pays",
+                           "% moyen de femmes", "% médian de femmes"))
+```
+
+## Visualisation
+
+```{r graphique}
+graph <- ggplot(donnees, aes(x = mode_scrutin, y = pct_femmes, fill = mode_scrutin)) +
+  geom_boxplot(alpha = 0.6, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.6, size = 2) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 4, colour = "black") +
+  scale_fill_manual(values = c("#E07A5F", "#F2CC8F", "#3D9A8B")) +
+  labs(
+    title    = "Proportion de femmes élues selon le mode de scrutin",
+    subtitle = "Chambre basse ; losange noir = moyenne",
+    x        = "Mode de scrutin",
+    y        = "% de femmes élues",
+    caption  = "Source : Union interparlementaire, Parline (classement de novembre 2026)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "none")
+
+graph
+
+dir.create("images", showWarnings = FALSE)
+ggsave("images/graphique_femmes_scrutin.png", graph, width = 8, height = 5, dpi = 300)
+```
+
+## Test rapide (facultatif)
+
+```{r test}
+# Compare les moyennes des trois groupes
+anova_res <- aov(pct_femmes ~ mode_scrutin, data = donnees)
+summary(anova_res)
+```
+
+## Interprétation
+
+Les résultats appuient l'hypothèse. La proportion moyenne de femmes élues passe de 24,3 % dans les pays à scrutin majoritaire à 32,3 % dans les systèmes mixtes et à 39,6 % dans les systèmes proportionnels.
+
+Certaines exceptions nuancent toutefois ce constat et rejoignent la littérature. Le Mexique (système mixte) atteint 50,4 % grâce à sa loi sur la parité, ce qui illustre l'effet des quotas souligné par Kenworthy et Malami (1999). Le Brésil, malgré un système proportionnel, n'atteint que 21,3 % : il utilise une proportionnelle à liste ouverte, la modalité où, selon Nowacki (2026), l'avantage des femmes peut s'effacer au profit du vote préférentiel. À l'inverse, le Royaume-Uni dépasse 41 % malgré un scrutin majoritaire, ce qui rappelle le rôle des pratiques de sélection des partis (Golder et al., 2017). Le mode de scrutin semble donc favoriser la représentation des femmes sans en être le seul déterminant.
+
+**Limites.** L'échantillon de 37 pays n'est pas aléatoire, et il mélange des pays développés et en développement, alors que Matland (1998) montre que l'effet de la RP varie selon le niveau de développement. L'analyse ne contrôle aucune autre variable (quotas, culture, type de liste), et la classification des modes de scrutin en trois catégories est une simplification (par exemple, le système allemand est classé comme mixte). Enfin, une association ne prouve pas un lien de cause à effet.
+
+# Discussion : le choix des outils
+
+<!-- Pour chaque outil, relier à 2-3 critères du livre d'outils + tes valeurs. -->
+
+| Outil | Accessibilité | Communauté et popularité | Compatibilité | Transparence et réplicabilité | Adaptabilité |
+|---|---|---|---|---|---|
+| Google Scholar | Gratuit, sans compte | Point de départ le plus utilisé en sciences sociales | Export vers les gestionnaires de références ; PDF lisibles dans NotebookLM | Faible : algorithme de classement opaque (compensé en notant mes mots-clés) | Filtres par date, recherche par expression exacte |
+| ExCitation | Gratuit, simple | Moins connu | Complète Google Scholar | Critères de classement visibles (revue, citations) | Limité au tri des sources |
+| NotebookLM | Gratuit (compte Google) | En croissance | Lit les PDF trouvés dans Google Scholar | Moyenne : renvois aux passages, mais réponses variables | Interroge plusieurs articles à la fois |
+| Claude | Gratuit jusqu'à un seuil | Très répandu, mais débattu en recherche | Complète tous les autres outils | Faible : réponses variables, risque d'erreurs, à vérifier | Très grande (mots-clés, révision, code) |
+| Parline (UIP) | Libre accès, licence Creative Commons | Référence internationale (ONU, chercheurs) | Export CSV, API | Élevée : URL d'export et date d'accès dans le fichier | Données mensuelles, plus de 180 pays |
+| R / Positron | Gratuit, libre | Grande communauté, très utilisé en science politique | Lit le CSV de l'UIP, produit du HTML avec R Markdown | Élevée : tout est dans le code | Très grande (packages, graphiques sur mesure) |
+
+<!-- ⚠️ SÉVERINE : reformule ces paragraphes avec tes mots et tes propres raisons. -->
+
+Mes choix d'outils ont d'abord été guidés par la **gratuité et l'accessibilité** : tous les outils utilisés sont gratuits, ce qui permet à n'importe quelle étudiante de reproduire ce projet sans ressources particulières. Ils ont aussi été guidés par la **transparence et la réplicabilité**, des valeurs liées à la science ouverte. C'est pourquoi j'ai privilégié des données en libre accès (Parline) que j'ai conservées sans les modifier, et une analyse dans R plutôt que dans Excel : le code documente chaque étape et permet à quiconque de retrouver exactement mes résultats.
+
+Les outils d'intelligence artificielle (NotebookLM et Claude) m'ont fait gagner beaucoup de temps pour lire, comparer et réviser, mais ce sont aussi les outils les moins transparents de ma démarche : leurs réponses varient et peuvent contenir des erreurs. Je les ai donc utilisés comme soutien, jamais comme source, en vérifiant chaque information dans les textes originaux. De la même façon, l'algorithme opaque de Google Scholar m'a amenée à noter précisément mes mots-clés pour que ma recherche puisse être refaite.
+
+Avec plus de temps, j'aurais utilisé un gestionnaire de références comme Zotero pour conserver et partager ma bibliothèque, et j'aurais ajouté des variables de contrôle (quotas, niveau de développement, type de liste) pour tester les nuances soulevées par la littérature.
+
+# Références
+
+<!-- ⚠️ Vérifie chaque référence (années, pages) et complète les deux marquées [À COMPLÉTER]. -->
+
+Christensen, S. et Bardall, G. (2016). [À COMPLÉTER : titre, éditeur].
+
+Golder, S. N., Stephenson, L. B., Van der Straeten, K., Blais, A., Bol, D., Harfst, P. et Laslier, J.-F. (2017). Votes for women: Electoral systems and support for female candidates. *Politics & Gender*, *13*(1), 107-131.
+
+Kenworthy, L. et Malami, M. (1999). Gender inequality in political representation: A worldwide comparative analysis. *Social Forces*, *78*(1), 235-268.
+
+Matland, R. E. (1998). Women's representation in national legislatures: Developed and developing countries. *Legislative Studies Quarterly*, *23*(1), 109-125.
+
+Nowacki, T. (2026). [À COMPLÉTER : titre, revue].
+
+Rule, W. (1987). Electoral systems, contextual factors and women's opportunity for election to parliament in twenty-three democracies. *Western Political Quarterly*, *40*(3), 477-498.
+
+Salmond, R. (2006). Proportional representation and female parliamentarians. *Legislative Studies Quarterly*, *31*(2), 175-204.
+
+Union interparlementaire. (2026). *Classement mensuel des femmes dans les parlements nationaux* (novembre 2026) [Jeu de données]. Parline. https://data.ipu.org/women-ranking

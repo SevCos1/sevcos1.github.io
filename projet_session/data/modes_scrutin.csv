@@ -1,0 +1,38 @@
+pays,Country,mode_scrutin
+Canada,Canada,Majoritaire
+Royaume-Uni,United Kingdom,Majoritaire
+États-Unis,United States of America,Majoritaire
+France,France,Majoritaire
+Inde,India,Majoritaire
+Australie,Australia,Majoritaire
+Botswana,Botswana,Majoritaire
+Ghana,Ghana,Majoritaire
+Kenya,Kenya,Majoritaire
+Nigeria,Nigeria,Majoritaire
+Jamaïque,Jamaica,Majoritaire
+Malaisie,Malaysia,Majoritaire
+Allemagne,Germany,Mixte
+Nouvelle-Zélande,New Zealand,Mixte
+Japon,Japan,Mixte
+Mexique,Mexico,Mixte
+Corée du Sud,Republic of Korea,Mixte
+Hongrie,Hungary,Mixte
+Italie,Italy,Mixte
+Lituanie,Lithuania,Mixte
+Philippines,Philippines,Mixte
+Sénégal,Senegal,Mixte
+Suède,Sweden,Proportionnel
+Norvège,Norway,Proportionnel
+Finlande,Finland,Proportionnel
+Danemark,Denmark,Proportionnel
+Pays-Bas,Netherlands,Proportionnel
+Espagne,Spain,Proportionnel
+Portugal,Portugal,Proportionnel
+Belgique,Belgium,Proportionnel
+Autriche,Austria,Proportionnel
+Afrique du Sud,South Africa,Proportionnel
+Argentine,Argentina,Proportionnel
+Brésil,Brazil,Proportionnel
+Pologne,Poland,Proportionnel
+Israël,Israel,Proportionnel
+Islande,Iceland,Proportionnel
