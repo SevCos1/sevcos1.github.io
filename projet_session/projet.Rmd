@@ -71,11 +71,11 @@ En somme, la littérature s'accorde sur le fait que la représentation proportio
 ## Outil choisi
 
 <!-- Ex. : base de données Parline de l'Union interparlementaire (UIP), en libre accès. -->
-L'outil choisi pour recueillir les données de cette recherche est Parline, la base de données de l'Union interparlementaire (UIP). Comme son nom l'indique, elle est produite par l'Union interparlementaire, l'organisation mondiale des parlements nationaux, fondée en 1889 et basée à Genève.
+L'outil choisi pour recueillir les données de cette recherche est Parline, la base de données de l'Union interparlementaire (UIP). Comme son nom l'indique, elle est produite par l'Union interparlementaire, l'organisation mondiale des parlements nationaux, fondée en 1889 et basée à Genève. (Union interparlementaire)
 
-Parline offre entre autres le classement mensuel des femmes dans les parlements nationaux de plus de 180 pays. La version utilisée ici est celle de novembre 2026.
+Parline offre entre autres le classement mensuel des femmes dans les parlements nationaux de plus de 180 pays (Union interparlementaire, 2026). La version utilisée ici est celle de novembre 2026.
 
-Ces données sont fournies directement par les parlements nationaux, mises à jour chaque mois et diffusées en libre accès sous licence Creative Commons, ce qui en fait la référence internationale sur le sujet. 
+Ces données sont fournies directement par les parlements nationaux, mises à jour chaque mois et diffusées en libre accès sous licence Creative Commons, ce qui en fait la référence internationale sur le sujet (Union interparlementaire, 2026). 
 
 L'UIP signale aussi ses propres limites : les pays dont les résultats électoraux récents ne sont pas encore officiels apparaissent sans rang. Le fichier a été téléchargé le 11 décembre 2026 à partir de l'adresse d'exportation indiquée dans ses métadonnées, permettant à quiconque de reproduire l'extraction.
 
@@ -179,9 +179,11 @@ Les résultats appuient l'hypothèse élaboré au début du travail. La proporti
 
 Certaines exceptions nuancent toutefois ce constat et rejoignent la littérature. Le Mexique (système mixte) atteint 50,4 % grâce à sa loi sur la parité, ce qui illustre l'effet des quotas souligné par Kenworthy et Malami (1999). Le Brésil, malgré un système proportionnel, n'atteint que 21,3 % : il utilise une proportionnelle à liste ouverte. Cette exception va dans le sens de la thèse de Nowacki (2026), selon laquelle l'avantage des femmes peut s'effacer au profit du vote préférentiel. À l'inverse, le Royaume-Uni dépasse 41 % malgré un scrutin majoritaire, ce qui rappelle le rôle que jouent les pratiques de sélection des partis (Golder et al., 2017). Ainsi, le mode de scrutin semble favoriser la représentation des femmes sans en être le seul déterminant.
 
-Par ailleurs, il aurait été intéressant d'élargir la recherche à d'autres paliers de gouvernement. Cet échantillon ne porte que sur les parlements nationaux ; il serait pertinent d'examiner l'influence des modes de scrutin sur la représentation des femmes au niveau municipal.
-
 **Limites.** L'échantillon de 37 pays n'est pas aléatoire, et il mélange des pays développés et en développement, alors que Matland (1998) montre que l'effet de la RP varie selon le niveau de développement. L'analyse ne contrôle aucune autre variable (quotas, culture, type de liste), et la classification des modes de scrutin en trois catégories est une simplification (par exemple, le système allemand est classé comme mixte). Enfin, une association ne prouve pas un lien de cause à effet.
+
+Une autre limite tient au caractère ponctuel des données. Puisqu'elles ne représentent qu'un seul moment (novembre 2026), il serait intéressant d'en observer l'évolution dans le temps afin de déterminer s'il s'agit de résultats circonstanciels ou d'une véritable tendance. La revue de littérature suggère toutefois que ces résultats s'inscrivent dans une tendance établie de longue date.
+
+Par ailleurs, il aurait été intéressant d'élargir la recherche à d'autres paliers de gouvernement. Cet échantillon ne porte que sur les parlements nationaux ; il serait pertinent d'examiner l'influence des modes de scrutin sur la représentation des femmes au niveau municipal, ou encore dans les chambres hautes (souvent nommées plutôt qu'élues).
 
 # Discussion : le choix des outils
 
@@ -218,3 +220,5 @@ Rule, W. (1987). Electoral systems, contextual factors and women's opportunity f
 Salmond, R. (2006). Proportional representation and female parliamentarians. *Legislative Studies Quarterly*, *31*(2), 175-204. https://doi.org/10.3162/036298006X201779
 
 Union interparlementaire. (2026). *Classement mensuel des femmes dans les parlements nationaux* (novembre 2026) [Jeu de données]. Parline. https://data.ipu.org/women-ranking
+
+Union interparlementaire. *Histoire de l'UIP*. https://www.ipu.org/fr/propos-de-luip/histoire-de-luip
